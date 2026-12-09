@@ -436,11 +436,10 @@ Project-5:
         oop i forgot to encrypt and decrypt the password
 
     Part 2: 
-
-        
         some cool things:
         HMAC 
         HASH LIB
+        need to update with all the stuff from project 5 short on time.
     
 Day 16(11/17/26):
     what is same site in a packet header: 
@@ -477,16 +476,182 @@ Day 16(11/17/26):
 Final Presentation Revew: 
     Okay here is eveything that I really want to explain during the final for this lets avoid anything that I went over in the midterm already. 
 
+    Fetch API
+        await and async:
+            this is a function type it lets you make a whole function wait to do something and pass that along to the caller. 
+            A note is that this is not optional whoever calls a async function must also be async this really messed with me for a bit.
+            becasue I wanted to make the caller not async idk why and this wasnt needed but once i got the hang of this it was so much simpiler than .then
+
+        .then:
+            this bascily stops you on the like that returns a promise and tells it what to do depending on the cases you make so you need a lot of checks and a catch 
+            this remined me vaugely of patern matching but a bit less intuitive. 
+
+
+    HTTP protocol
+        Requests
+            Headers
+        Responses
+            Status codes
+            200 is good 
+            201 is created
+
+            300 is a redirect
+
+            400 is bad on the client side 
+            404 not found 
+            403 is forbiden 
+            401 is unathorized 
+
+            500 is bad server side 
+        JSON
+            this is how we send stuff over the internet its a formating option its like how our mails needs stamps, envelopse, etc
+
     CORS:
         CORS HEADERS: 
             this lets us reah out and before we actually send the request we check if it will be accept, kind of like us saying if i send this will you read it?
             this is for browsers specificly so that bank data from another tab couldn't be used on another site.
+        Single origion policy defult: 
+            browsers tipically only care about requests from the same origion however sometimes we do want to talk to eachother
+            this is called Cross origion this can give us more security 
+        Browser only: 
+            this is a browser controled thing, you cannot change it. this means that attackers cant just lie and say they are a diffrent origion
+            since the browser acts like a mail checker that sees who stamped the mail.
+        The run down: 
+            CORS is basivly a whitelisting policy where by defualt eveything is restricted and instead you must allow oters to connect
+            this could be everyone or just a select few. HTML JS and CSS all can use CORS JS is going to be one of the most common with fetch
+        How it connects to other browsers
+            they will go and talk to the aco and ask if the person asking has permission browser 2 will pass it on to the first one
+        why was it made
 
-    3-Tier-Architecture: 
+
+        Preflight requests
+            What are they? / When are they needed?
+        Client: Include credentials
+        Server: Origin
+        
+    Restful API / routes
+        GET: gets stuff, Idempotent
+        POST: sends stuff, not Idempotent makes a new object each time
+        DELETE: deletes stuff 
+        PUT: sends stuff, Idempotent wont make a new object each time it will replace whatever was in that spot 
+        HEAD: says what could happen 
+        OPTIONS: same as head 
+        PATCH: updates to have the new thing you add 
+
+        Decorators
+        Actions / CRUD
+            Delete: Delete same as rest
+            List/retrieve: this is get 
+            Update: put and patch 
+            Create: this is post
+        
+        this is a statelss system/implimentaiton it wont share or carry what mode or states somehting is in 
+        and example of an end point is my characters/<character_name> this will get a specific character from characters
+    
+    Three Tiered Architecture:
+
+        can be changed and not affect eachother 
+
+        Frontend:
+            Needs to process the data, updates the url so it can requste something a post requste for this example.
+            let the user know the request has passed.
+            get requstes can send data but it has to be in the header when a ? is in a url this is a get requste sending data in the url, and this is messy
+            this can be usefull in some stiuations 
+            
+        Backend:
+            Whats in the box! 
+            We need to read the header and see if we want to accept the packet if we do what next? 
+            Then we parse, orgonize, do whatever we need to to handle that type of requste. in our case its storing a complante
+            we write or store whatever we need to, how is dependint on what our database is 
+            if we get confermation from the DB then we should let the frontend know it passed 
+
+        Database:
+            In a lot of cases we can just have a small txt file or something else. 
+            This wont always be the case since we will want to use a database which if you squint are kinda just file systems 
+            These have wappers like the backend so we can store stuff in here
+            as long as the data is stored it can be retived, and we should confirm to the backend if the data was stored 
+
+            Also no everything needs to be sotred in a DB like photos those dont work well since its just a full file. 
+            so its going to be much easier to just store it in your file system.
+
+    Cookies/Sessions
+
+        What is a cookie? Why are they used?
+        Session store
+
+        Registration
+            What is it? What does the process entail/look like?
+        Authentication
+            What is it? What does the process entail/look like?
+        Authorization
+            What is it? What does the process entail/look like?
+
+    Encryption
+
+        Hashing: this obfuscates the data into something unreadable to a person and is very sensitive to small changes 
+        Salting: this lets you "pepper" randomness into the password so you can check for common passwords on a ranbow table
+        1-way and 2-way
+        Bcrypt
+
+    Security:
+        encrypting passwords: we will only ever store the encrypted password 
+        strict cors policy: only alllow two servers 
+        backend secret key 
+        session lifetime
+        hmac.compare_digest(attempt, expected) hmac.compare_digest i stumbled apon keeps the comparision at a constant speed 
+        making the check take the same time Regardless of if it was a correct hash or not except if the length is diffrent 
+        this is able to bypass the time check 
+
+    Databases
+        we mostly just talked about SQLite so I dont really know how to compare diffrent ones that well
+        however I do know that we have our relational and non relational database's 
+        our SQLite and others are relational this just means it connetcs data from multipule tables to eachother
+        nonrelational is the idea that the tables do not connect to eachother 
+        Comparisons (SQLite, MySQL, PostgreSQL, etc.)
+
+    Sqlite3
+        Schema:
+            this is the layout of the data. its the amount of columns what type of data they can store stuff like that 
+            they can also be uniqe and have special properties again like uniqe
+        Commands:
+            select is probably one of the most common ones along with were and insert 
+            select lets you select something it serches while were lets you define the value you are serching for 
+            Insert adds something to the db 
+        Rows & columns
+            a good rule of thumb is that rows are cheap and columns are expensive
+            this is becasue every row must have every columns and casedes easily and a lot of DB's were just optimized for rows 
+            this dosent mean you can add or change columns, it will just be increadably slow if you do 
+            a way that i think about the diffrance is rows are like values while a column is a type a column is an int but we want the value 
+            it is a lot harder to find the value through a type than it is to find a type though a value
+
+    Markdown
+        it is a file format that lets you build documents with headers lists and all that fun stuff 
+        readmes guides and other documentation is a excelent place for this I personally just end up doing txts 
+        mostly becasue i just havent learnd MD documentation
+
+    Deployment
+
+        we didnt go over this to much but from what i know for Deployment deployment there is a few beifits and downsided 
+        with it you have a sandboxed application that lets you throughly test conection and how it handles a live enviroment this is becasue it is a live enviroment
+        however this makes changes harder to push since you have to pull down the app and then update it, or find a way to do live updates
+        also you have to pay for these resorces since its unlikely that you would have your own. or the capability to manage it on your own   
 
     Project 4: 
+        okay this project was mainly two things backend and getting all the endpoints to work right 
+        and the new database this actually wasnt that hard but i wanted to add some default data to challenge myself and that was intresting 
+        The backend was the bulk of this mostly just getting all the endpoints to make sense and work lots of little debugging and cleaning 
+        intrestingly one of the most intresting descions was to get rid of put i threw it away 
+        since patch ended up doing littlerally the same thing but on a variableistic scale 
+        overall i felt pretty good with this 
+
 
     Project 5: 
+        this was significantly harder than project 4 there were so many moving pecies and I stiff feel like ive missed something 
+        definitly feels closer to a real app now. again most of this was backend heavy work with a bit of complexity on the front end and a new sceama
+        the endpoints and cors gave me a lot of troble but once i had figured out that a / just makes a defult end point and put a redirect on the main page it worked
+        cors i had to do more digging to fisure out how to make it allow specific origions instead of just eveything which wasnt to bad but a intrsting little side pecie
+        sessions and cookies were harder and easier than i thought flask has a lot of built in options that let you customize them which is also what made it so hard 
+        
 
     Other intresting topics: 
         ...
